@@ -1,0 +1,31 @@
+We have like multiple tests.
+generic tests: where these are pre-defined generic like not null, unique, accepted va;lues etc..
+this thing we define is schema.yml under models. 
+
+singular tests: we define it under tests. These are specific to a particular table: if any rows return that means 
+our test will fail
+
+macro test: {%test test_name()%}
+this one is generic, we can give at model level and column level.
+if it returns any rows that means our test is failed.
+{% endtest%}
+
+freshness tests: how stale our data is!
+{{this}} - refers to our current model.
+{{config(materialized='table')}}
+{{config(materialized='view')}}
+{{config('materailized='ephermal')}} - something like a cte model.
+{{config('materailized'='incremental',
+unique_key='unique_value',   - for append only we won't requeire.
+incremental_strategy- (merge,append,insert_overwrite(overwrites the changed partiton))
+
+for these strategies, to work, we habve to use macro (if is_incremental())
+it will render to give sql which will eventually perform things we need.
+
+macro - we can define custom user defined functions.
+to use them in oujr modesl as functions, we can use - select  {{macro_func('col1')}} from {{source('','')}}
+{{ref('table_NAME')}} 
+
+dbt run --select model --debug(it will give some details like how the flow comes and how the query will be excuted)
+ephermal models are just cte, we won't have any tables created, we can reference in the downstrwam tables.
+
